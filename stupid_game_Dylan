@@ -1,0 +1,121 @@
+import pygame, random
+#Dylan
+
+#Initialize Pygame
+pygame.init()
+
+#Create a display surface
+WINDOW_WIDTH = 600
+WINDOW_HEIGHT = 300
+display_surface = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
+pygame.display.set_caption("Most annoying game!")
+
+#Set FPS and clock
+FPS = 60
+clock = pygame.time.Clock()
+
+#Set game values
+VELOCITY = 5
+
+#Load images
+dog = pygame.image.load("dog.png")
+dog_rect = dog.get_rect()
+dog_rect.topleft=(50,50)
+dog= pygame.transform.scale(dog, (50, 50))
+
+coin_image = pygame.image.load("coin.png")
+coin_rect = coin_image.get_rect()
+coin_rect.center = (WINDOW_WIDTH//2, WINDOW_HEIGHT//2)
+coin_image = pygame.transform.scale(coin_image, (50,50))
+
+
+#Load sound effects
+sound_1 = pygame.mixer.Sound('sound.wav')
+
+
+#Play the sound effects
+sound_1.play()
+pygame.time.delay(2000)
+
+
+
+#Change the volume of a sound effect
+sound_1.set_volume(.1)
+sound_1.play()
+
+#Define colors
+GREEN = (0, 255, 0)
+DARKGREEN = (10, 50, 10)
+BLACK = (0, 0, 0)
+
+#See all available system fonts
+fonts = pygame.font.get_fonts()
+for font in fonts:
+    print(font)
+
+#Define fonts
+system_font = pygame.font.SysFont('calibri', 64)
+
+
+#Define text
+system_text = system_font.render("You suck!", True, GREEN, DARKGREEN)
+system_text_rect = system_text.get_rect()
+system_text_rect.center = (WINDOW_WIDTH//2, WINDOW_HEIGHT//2)
+
+
+
+
+
+
+
+#The main game loop
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    #Get a list of all keys currently being pressed down
+    keys = pygame.key.get_pressed()
+
+    if keys[pygame.K_LEFT] and dog_rect.left > 0:
+        dog_rect.x -= VELOCITY
+    if keys[pygame.K_RIGHT] and dog_rect.right < WINDOW_WIDTH:
+        dog_rect.x += VELOCITY
+    if keys[pygame.K_UP] and dog_rect.top > 0:
+        dog_rect.y -= VELOCITY
+    if keys[pygame.K_DOWN] and dog_rect.bottom < WINDOW_HEIGHT:
+        dog_rect.y += VELOCITY
+
+    #Check for collision between two rects
+    if dog_rect.colliderect(coin_rect):
+        print("HIT")
+        coin_rect.x = random.randint(0, WINDOW_WIDTH - 32)
+        coin_rect.y = random.randint(0, WINDOW_HEIGHT - 32)
+
+    #Fill display surface
+    display_surface.fill((0, 0, 0))
+
+    #Draw rectangles to represent the rect's of each object
+    #pygame.draw.rect(display_surface, (0, 255, 0), dog_rect, 1)
+   # pygame.draw.rect(display_surface, (255, 255, 0), coin_rect, 1)
+
+    #Blit assets
+    display_surface.blit(dog, dog_rect)
+    display_surface.blit(coin_image, coin_rect)
+    display_surface.blit(system_text, system_text_rect)
+
+    #Update dispaly
+    pygame.display.update()
+
+    #Tick the clock
+    clock.tick(FPS)
+    
+
+#End the game
+pygame.quit()
+
+
+
+
+
